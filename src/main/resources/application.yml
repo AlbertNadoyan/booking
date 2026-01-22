@@ -7,3 +7,13 @@ spring:
     password: booking_pass
   liquibase:
     change-log: classpath:/db/changelog/changelog-master.xml
+  redis:
+    host: localhost          # если запускаешь локально
+    port: 6379
+    timeout: 60000
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1

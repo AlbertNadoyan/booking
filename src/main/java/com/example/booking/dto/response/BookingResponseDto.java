@@ -1,6 +1,5 @@
 package com.example.booking.dto.response;
 
-import com.example.booking.entity.enums.BookingStatus;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

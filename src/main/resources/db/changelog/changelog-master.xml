@@ -13,5 +13,6 @@
     <include file="db/changelog/005_create_events_table.xml"/>
     <include file="db/changelog/006_create_foreign_keys.xml"/>
     <include file="db/changelog/007_insert_units_table.xml"/>
+    <include file="db/changelog/008_insert_users_table.xml"/>
 
 </databaseChangeLog>
