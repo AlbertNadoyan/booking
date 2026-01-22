@@ -7,7 +7,7 @@
 
     <changeSet id="create_users_table" author="NadoyanAlbert">
         <createTable tableName="users">
-            <column name="id" type="uuid">
+            <column name="id" type="uuid" defaultValueConstraintName="gen_random_uuid()">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="name" type="varchar(255)">

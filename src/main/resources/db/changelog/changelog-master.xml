@@ -5,11 +5,13 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
 
+    <include file="db/changelog/enable-pgcrypto.xml"/>
     <include file="db/changelog/001_create_users_table.xml"/>
     <include file="db/changelog/002_create_units_table.xml"/>
     <include file="db/changelog/003_create_bookings_table.xml"/>
     <include file="db/changelog/004_create_payments_table.xml"/>
     <include file="db/changelog/005_create_events_table.xml"/>
     <include file="db/changelog/006_create_foreign_keys.xml"/>
+    <include file="db/changelog/007_insert_units_table.xml"/>
 
 </databaseChangeLog>

@@ -7,7 +7,7 @@
 
     <changeSet id="create_events_table" author="NadoyanAlbert">
         <createTable tableName="events">
-            <column name="id" type="uuid">
+            <column name="id" type="uuid" defaultValueConstraintName="gen_random_uuid()">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="entity_type" type="varchar(50)">

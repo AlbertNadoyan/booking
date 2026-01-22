@@ -17,7 +17,8 @@ import java.util.UUID;
 public class Unit {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue
+    @Column(columnDefinition = "uuid", updatable = false, nullable = false)
     private UUID id;
 
     private int numberOfRooms;
@@ -30,6 +31,8 @@ public class Unit {
     private String description;
 
     private BigDecimal cost;
+
+    private boolean available = true;
 
     @OneToMany(mappedBy = "unit", cascade = CascadeType.ALL)
     private List<Booking> bookings;

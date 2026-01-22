@@ -7,7 +7,7 @@
 
     <changeSet id="create_bookings_table" author="NadoyanAlbert">
         <createTable tableName="bookings">
-            <column name="id" type="uuid">
+            <column name="id" type="uuid" defaultValueConstraintName="gen_random_uuid()">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="user_id" type="uuid"/>

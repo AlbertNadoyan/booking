@@ -7,7 +7,7 @@
 
     <changeSet id="create_units_table" author="NadoyanAlbert">
         <createTable tableName="units">
-            <column name="id" type="uuid">
+            <column name="id" type="uuid" defaultValueConstraintName="gen_random_uuid()">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="number_of_rooms" type="int"/>
@@ -15,6 +15,9 @@
             <column name="floor" type="int"/>
             <column name="description" type="varchar(1000)"/>
             <column name="cost" type="decimal(19,2)"/>
+            <column name="available" type="boolean" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
         </createTable>
     </changeSet>
 
