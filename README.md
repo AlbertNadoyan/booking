@@ -23,8 +23,14 @@ Users can:
 - Gradle
 - Docker / Docker Compose
 
+## Git
+- https://github.com/AlbertNadoyan/booking
+
 ## Running the Project
 1. Install Docker and Docker Compose
 2. Start PostgreSQL and Redis:
 ```bash
 docker-compose up -d
+
+
+
