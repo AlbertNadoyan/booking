@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="insert_users_table" author="NadoyanAlbert">
+        <sql>
+            INSERT INTO users (id, name, email)
+            VALUES
+                (gen_random_uuid(), 'Emma Smith', 'emmasmith@gmail.com'),
+                (gen_random_uuid(), 'James Lourance', 'jameslourence@gmail.com'),
+                (gen_random_uuid(), 'Mike Brown', 'mikebrown@gmail.com'),
+                (gen_random_uuid(), 'Jake Paul', 'jakepaul@gmail.com'),
+                (gen_random_uuid(), 'Anna Gomes', 'annagomes@gmail.com');
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>
