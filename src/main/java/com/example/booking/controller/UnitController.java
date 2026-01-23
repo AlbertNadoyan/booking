@@ -24,7 +24,6 @@ import java.time.format.DateTimeFormatter;
 public class UnitController {
 
     private final UnitService unitService;
-    private final DateTimeFormatter formatter = DateTimeFormatter.ISO_DATE_TIME;
 
     @Operation(
             summary = "Create a new unit",

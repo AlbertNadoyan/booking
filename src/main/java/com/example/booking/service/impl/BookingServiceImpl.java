@@ -59,7 +59,7 @@ public class BookingServiceImpl implements BookingService {
 
         taskScheduler.schedule(
                 () -> autoCancel(booking.getId()),
-                Instant.now().plus(Duration.ofMinutes(1))
+                Instant.now().plus(Duration.ofMinutes(15))
         );
 
         return mapToDto(booking);
