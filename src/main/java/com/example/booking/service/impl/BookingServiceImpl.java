@@ -12,15 +12,12 @@ import com.example.booking.repository.UserRepository;
 import com.example.booking.service.BookingService;
 import com.example.booking.service.UnitService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.scheduling.TaskScheduler;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.util.Date;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -32,9 +29,8 @@ public class BookingServiceImpl implements BookingService {
     private final BookingRepository bookingRepository;
     private final UnitRepository unitRepository;
     private final UserRepository userRepository;
-    private final RedisTemplate<String, Integer> redisTemplate;
+
     private final UnitService unitService;
-    private final String CACHE_KEY = "availableUnitsCount";
     private final TaskScheduler taskScheduler;
 
     @Override
@@ -59,25 +55,24 @@ public class BookingServiceImpl implements BookingService {
 
         bookingRepository.save(booking);
 
-        redisTemplate.opsForValue().decrement(CACHE_KEY);
+        unitService.decrementCache();
 
-        Duration delay = Duration.ofMinutes(1);
-        Instant runAt = Instant.now().plus(delay);
-        taskScheduler.schedule(() -> autoCancel(booking.getId()), runAt);
+        taskScheduler.schedule(
+                () -> autoCancel(booking.getId()),
+                Instant.now().plus(Duration.ofMinutes(1))
+        );
 
         return mapToDto(booking);
     }
 
     @Override
     public void cancelBooking(UUID bookingId) {
-        Optional<Booking> optional = bookingRepository.findById(bookingId);
-        if (optional.isEmpty()) return;
+        Booking booking = bookingRepository.findById(bookingId).orElseThrow();
 
-        Booking booking = optional.get();
         booking.setStatus(BookingStatus.CANCELLED);
         bookingRepository.save(booking);
 
-        redisTemplate.opsForValue().increment(CACHE_KEY);
+        unitService.incrementCache();
     }
 
     @Override
@@ -97,15 +92,13 @@ public class BookingServiceImpl implements BookingService {
     }
 
     private void autoCancel(UUID bookingId) {
-        Optional<Booking> optional = bookingRepository.findById(bookingId);
-        if (optional.isEmpty()) return;
+        Booking booking = bookingRepository.findById(bookingId).orElseThrow();
 
-        Booking booking = optional.get();
         if (!booking.isPaid() && booking.getStatus() == BookingStatus.PENDING) {
             booking.setStatus(BookingStatus.CANCELLED);
             bookingRepository.save(booking);
 
-            redisTemplate.opsForValue().increment(CACHE_KEY);
+            unitService.incrementCache();
         }
     }
 

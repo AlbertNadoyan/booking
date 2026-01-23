@@ -10,6 +10,8 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public interface UnitService {
+
+    void setCache(int value);
     UnitResponseDto createUnit(UnitRequestDto dto);
 
     Page<UnitResponseDto> findUnits(
@@ -26,4 +28,8 @@ public interface UnitService {
     boolean isUnitAvailableById(UUID unitId, LocalDateTime startDate, LocalDateTime endDate);
 
     int getAvailableUnitsCount();
+
+    void incrementCache();
+
+    void decrementCache();
 }

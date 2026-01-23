@@ -1,6 +1,5 @@
 package com.example.booking.dto.request;
 
-import com.example.booking.entity.enums.UnitType;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

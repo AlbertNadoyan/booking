@@ -19,13 +19,6 @@
                                  referencedTableName="units"
                                  referencedColumnNames="id"
                                  onDelete="CASCADE"/>
-
-        <addForeignKeyConstraint baseTableName="payments"
-                                 baseColumnNames="booking_id"
-                                 constraintName="fk_payments_booking"
-                                 referencedTableName="bookings"
-                                 referencedColumnNames="id"
-                                 onDelete="CASCADE"/>
     </changeSet>
 
 </databaseChangeLog>

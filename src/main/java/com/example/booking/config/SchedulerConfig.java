@@ -11,7 +11,7 @@ public class SchedulerConfig {
     @Bean
     public TaskScheduler taskScheduler(){
         ThreadPoolTaskScheduler scheduler = new ThreadPoolTaskScheduler();
-        scheduler.setPoolSize(5); // количество потоков для задач
+        scheduler.setPoolSize(5);
         scheduler.setThreadNamePrefix("booking-scheduler-");
         scheduler.initialize();
         return scheduler;
