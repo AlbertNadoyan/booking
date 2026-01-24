@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+    
+    <changeSet id="insert_units_table" author="NadoyanAlbert">
+        <sql>
+            INSERT INTO units (id, number_of_rooms, type, floor, description, cost, available)
+            VALUES
+                (gen_random_uuid(), 2, 'FLAT', 3, 'Nice flat in city Moscow', 120.00, true),
+                (gen_random_uuid(), 1, 'HOME', 1, 'Small home', 80.00, true),
+                (gen_random_uuid(), 3, 'APARTMENTS', 5, 'Spacious apartment', 200.00, true),
+                (gen_random_uuid(), 2, 'HOME', 3, 'Modern small home', 110.00, true),
+                (gen_random_uuid(), 4, 'FLAT', 6, 'Big flat with balcony', 220.00, true),
+                (gen_random_uuid(), 1, 'FLAT', 4, 'Comfortable flat', 180.00, true),
+                (gen_random_uuid(), 2, 'HOME', 1, 'Quiet home in suburb', 130.00, true),
+                (gen_random_uuid(), 5, 'APARTMENTS', 10, 'Luxury apartment', 400.00, true),
+                (gen_random_uuid(), 2, 'FLAT', 2, 'Cozy flat downtown', 140.00, true),
+                (gen_random_uuid(), 1, 'APARTMENTS', 6, 'Small apartment near park', 90.00, true);
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

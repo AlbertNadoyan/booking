@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <include file="db/changelog/enable-pgcrypto.xml"/>
+    <include file="db/changelog/001_create_users_table.xml"/>
+    <include file="db/changelog/002_create_units_table.xml"/>
+    <include file="db/changelog/003_create_bookings_table.xml"/>
+    <include file="db/changelog/006_create_foreign_keys.xml"/>
+    <include file="db/changelog/007_insert_units_table.xml"/>
+    <include file="db/changelog/008_insert_users_table.xml"/>
+
+</databaseChangeLog>
