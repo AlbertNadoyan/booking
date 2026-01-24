@@ -23,6 +23,11 @@ Users can:
 - Gradle
 - Docker / Docker Compose
 
+## OpenAPI specification is generated automatically by Springdoc:
+- http://localhost:8080/v3/api-docs
+- http://localhost:8080/v3/api-docs.yaml
+
+
 ## Git
 - https://github.com/AlbertNadoyan/booking
 
